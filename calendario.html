@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendario de Adviento de Stitch 🎄💙</title>
+  <style>
+    :root {
+      --bg-noche: #071324;
+      --bg-noche-2: #0d2240;
+      --azul-stitch: #2fa4e7;
+      --azul-stitch-claro: #7fd4ff;
+      --azul-oscuro: #154a7a;
+      --dorado: #ffd166;
+      --rojo-navidad: #e63946;
+      --verde-pino: #1b6b4b;
+      --blanco-nieve: #f7fbff;
+      --texto-oscuro: #0b2239;
+      --sombra: 0 12px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(47, 164, 231, 0.24), transparent 55%),
+        linear-gradient(180deg, var(--bg-noche) 0%, var(--bg-noche-2) 60%, #102a4e 100%);
+      color: var(--blanco-nieve);
+      overflow-x: hidden;
+      position: relative;
+      padding-bottom: 64px;
+    }
+
+    /* Nieve cayendo */
+    .nieve-contenedor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .copo {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: caer linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-20px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.9;
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(105vh) translateX(35px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 40px;
+    }
+
+    /* Cabecera */
+    header {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(127, 212, 255, 0.28);
+      border-radius: 28px;
+      padding: 26px 20px;
+      box-shadow: var(--sombra);
+      margin-bottom: 26px;
+    }
+
+    .portada-stitch {
+      width: 168px;
+      height: 168px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+      border: 3px solid var(--azul-stitch-claro);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), 0 0 20px rgba(47, 164, 231, 0.35);
+      margin: 0 auto 16px;
+      display: block;
+      background: rgba(21, 74, 122, 0.55);
+      padding: 2px;
+    }
+
+    .badge-navidad {
+      display: inline-block;
+      background: rgba(230, 57, 70, 0.2);
+      border: 1px solid rgba(255, 209, 102, 0.5);
+      color: var(--dorado);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.7rem);
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 3px 14px rgba(47, 164, 231, 0.45);
+      margin-bottom: 10px;
+    }
+
+    h1 span {
+      color: var(--azul-stitch-claro);
+    }
+
+    .subtitulo {
+      max-width: 680px;
+      margin: 0 auto 18px;
+      color: #d9f1ff;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Barra de progreso */
+    .progreso-box {
+      max-width: 540px;
+      margin: 0 auto 16px;
+      text-align: left;
+    }
+
+    .progreso-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--dorado);
+      font-weight: 600;
+    }
+
+    .barra-fondo {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .barra-relleno {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--azul-stitch), var(--azul-stitch-claro), var(--dorado));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    .controles-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-secundario {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn-secundario:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    /* Animaciones de temblor */
+    @keyframes temblor-suave {
+      0%, 100% { transform: translateY(-4px) rotate(0deg); }
+      20% { transform: translateY(-4px) rotate(-2.5deg); }
+      40% { transform: translateY(-4px) rotate(2.5deg); }
+      60% { transform: translateY(-4px) rotate(-1.8deg); }
+      80% { transform: translateY(-4px) rotate(1.8deg); }
+    }
+
+    @keyframes temblor-bloqueada {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px) rotate(-1deg); }
+      50% { transform: translateX(5px) rotate(1deg); }
+      75% { transform: translateX(-3px); }
+    }
+
+    @keyframes pulso-disponible {
+      0%, 100% {
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32), 0 0 0 0 rgba(255, 209, 102, 0.45);
+      }
+      50% {
+        box-shadow: 0 14px 30px rgba(47, 164, 231, 0.45), 0 0 18px 2px rgba(255, 209, 102, 0.55);
+      }
+    }
+
+    /* Cuadrícula de 24 puertas */
+    .calendario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+      gap: 16px;
+    }
+
+    .puerta {
+      position: relative;
+      min-height: 152px;
+      border-radius: 22px 22px 14px 14px;
+      border: 2px solid rgba(127, 212, 255, 0.42);
+      background: linear-gradient(160deg, #1d76b8 0%, #124573 100%);
+      box-shadow: var(--sombra);
+      cursor: pointer;
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, filter 0.22s ease;
+      overflow: hidden;
+    }
+
+    .puerta::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 16px 16px 10px 10px;
+      border: 1.5px dashed rgba(255, 255, 255, 0.35);
+      pointer-events: none;
+    }
+
+    .puerta.especial {
+      background: linear-gradient(160deg, #c92a37 0%, #7d1520 100%);
+      border-color: rgba(255, 209, 102, 0.75);
+    }
+
+    .puerta.disponible:not(.abierta) {
+      border-color: var(--dorado);
+      background: linear-gradient(160deg, #278fd4 0%, #14548a 100%);
+      animation: pulso-disponible 2.4s ease-in-out infinite;
+    }
+
+    .puerta.especial.disponible:not(.abierta) {
+      background: linear-gradient(160deg, #e0313f 0%, #941926 100%);
+      border-color: #ffe082;
+    }
+
+    .puerta.disponible:hover {
+      animation: temblor-suave 0.48s ease;
+      border-color: var(--dorado);
+      filter: brightness(1.06);
+    }
+
+    .puerta.disponible:active {
+      transform: scale(0.96);
+    }
+
+    .puerta.abierta {
+      background: linear-gradient(160deg, #1b6b4b 0%, #10442f 100%);
+      border-color: rgba(167, 243, 208, 0.75);
+    }
+
+    .puerta.abierta:hover {
+      animation: temblor-suave 0.42s ease;
+    }
+
+    .puerta.bloqueada-fecha {
+      opacity: 0.65;
+      filter: saturate(0.68);
+      cursor: pointer;
+    }
+
+    .puerta.bloqueada-fecha:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .puerta.temblando-bloqueada {
+      animation: temblor-bloqueada 0.35s ease;
+    }
+
+    .numero-dia {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      line-height: 1;
+      margin-top: 4px;
+    }
+
+    .icono-puerta {
+      font-size: 1.65rem;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+    }
+
+    .etiqueta-estado {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
+    }
+
+    .puerta.disponible:not(.abierta) .etiqueta-estado {
+      background: var(--dorado);
+      color: var(--texto-oscuro);
+      box-shadow: 0 2px 10px rgba(255, 209, 102, 0.45);
+    }
+
+    .pomo-adorno {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--dorado);
+      box-shadow: 0 0 8px var(--dorado);
+    }
+
+    /* Ventana modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 10, 20, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 20;
+    }
+
+    .modal-overlay.activo {
+      display: flex;
+      animation: aparecer 0.22s ease;
+    }
+
+    @keyframes aparecer {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-caja {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #102b4e 0%, #09192e 100%);
+      border: 2px solid var(--azul-stitch-claro);
+      border-radius: 26px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-imagen {
+      width: 145px;
+      height: 145px;
+      object-fit: cover;
+      object-position: center 20%;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: block;
+      border: 3px solid var(--azul-stitch-claro);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      background: rgba(21, 74, 122, 0.45);
+    }
+
+    .modal-imagen.foto-recuerdo {
+      width: 100%;
+      height: auto;
+      max-height: 290px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 18px;
+    }
+
+    .modal-dia {
+      display: inline-block;
+      background: rgba(47, 164, 231, 0.22);
+      color: var(--azul-stitch-claro);
+      border: 1px solid rgba(127, 212, 255, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-titulo {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--dorado);
+    }
+
+    .btn-pista-modal {
+      background: rgba(255, 209, 102, 0.14);
+      color: #ffe8a3;
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-pista-modal:hover {
+      background: rgba(255, 209, 102, 0.24);
+    }
+
+    .modal-pista-revelada {
+      display: none;
+      font-size: 0.9rem;
+      font-style: italic;
+      color: #ffe8a3;
+      background: rgba(255, 209, 102, 0.09);
+      border: 1px dashed rgba(255, 209, 102, 0.4);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-pista-revelada.visible {
+      display: block;
+    }
+
+    .modal-texto {
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: #eef8ff;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 14px;
+      white-space: pre-line;
+      text-align: left;
+    }
+
+    .modal-enlace {
+      display: none;
+      margin: 0 auto 18px;
+      color: var(--azul-stitch-claro);
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: underline;
+      word-break: break-word;
+    }
+
+    .modal-enlace:hover {
+      color: var(--dorado);
+    }
+
+    .btn-cerrar {
+      background: linear-gradient(90deg, var(--azul-stitch), #1d76b8);
+      color: #fff;
+      border: none;
+      padding: 11px 24px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(47, 164, 231, 0.35);
+    }
+
+    .btn-cerrar:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Aviso toast con opción de pista en puertas bloqueadas */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(110px);
+      background: #0d2544;
+      color: #fff;
+      border: 1px solid var(--dorado);
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: var(--sombra);
+      z-index: 30;
+      opacity: 0;
+      transition: transform 0.28s ease, opacity 0.28s ease;
+      max-width: 94vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    .toast-acciones {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-toast-pista {
+      background: var(--dorado);
+      color: var(--texto-oscuro);
+      border: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .toast-pista-texto {
+      font-size: 0.86rem;
+      font-style: italic;
+      color: #ffe8a3;
+      max-width: 360px;
+    }
+
+    @media (max-width: 480px) {
+      .calendario-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .puerta {
+        min-height: 138px;
+      }
+      .portada-stitch {
+        width: 148px;
+        height: 148px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="nieve-contenedor" id="nieve" aria-hidden="true"></div>
+
+  <main class="app">
+    <header>
+      <img
+        src="stitch-navidad.jpg"
+        alt="Stitch navideño"
+        class="portada-stitch"
+      />
+      <div class="badge-navidad">✨ EDICIÓN ESPECIAL NAVIDAD ✨</div>
+      <h1>Calendario de Adviento de <span>Stitch</span></h1>
+      <p class="subtitulo">
+        24 días llenos de sorpresas, planes, detalles y mucho cariño para disfrutar juntos esta Navidad.
+      </p>
+
+      <div class="progreso-box">
+        <div class="progreso-info">
+          <span id="texto-progreso">0 de 24 puertas abiertas</span>
+          <span id="porcentaje-progreso">0%</span>
+        </div>
+        <div class="barra-fondo">
+          <div class="barra-relleno" id="barra-relleno"></div>
+        </div>
+      </div>
+
+      <div class="controles-header">
+        <button class="btn-secundario" id="btn-reiniciar" type="button">
+          🔄 Reiniciar puertas abiertas
+        </button>
+      </div>
+    </header>
+
+    <section class="calendario-grid" id="calendario" aria-label="Puertas del calendario de adviento"></section>
+  </main>
+
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caja">
+      <img
+        id="modal-imagen"
+        src="stitch-navidad.jpg"
+        alt="Ilustración de la sorpresa"
+        class="modal-imagen"
+      />
+      <div class="modal-dia" id="modal-dia">DÍA 1</div>
+      <h2 class="modal-titulo" id="modal-titulo">¡Sorpresa!</h2>
+      <button class="btn-pista-modal" id="btn-pista-modal" type="button">💡 Ver pista</button>
+      <p class="modal-pista-revelada" id="modal-pista-revelada"></p>
+      <p class="modal-texto" id="modal-texto">Aquí va tu sorpresa.</p>
+      <a
+        id="modal-enlace"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="modal-enlace"
+      ></a>
+      <button class="btn-cerrar" id="btn-cerrar" type="button">Guardar en mi Adviento 💙</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-mensaje"></span>
+    <div class="toast-acciones" id="toast-acciones"></div>
+  </div>
+
+  <script>
+    const IMAGEN_POR_DEFECTO = "stitch-navidad.jpg";
+
+    // Sorpresas y pistas sutiles (sin destripar el contenido) para los 24 días
+    const regalos = {
+      1: {
+        pista: "Un latido paciente mientras el mes empieza a moverse.",
+        texto: "✨ Día 1: Arranca diciembre y empieza nuestra cuenta atrás, peque. Aunque no nos veamos hasta el viernes, cada día que pasa nos acerca más a todo lo bonito que tenemos por delante este mes ❤️"
+      },
+      2: {
+        pista: "Algo que suena y se queda dando vueltas cuando falta un abrazo.",
+        texto: "🎶 Día 2: Hoy te dedico «Paraíso» de Dvicio para acortar la espera de esta semana, mi amor — porque estar contigo y pensar en vernos se siente como llegar a mi lugar favorito ❤️",
+        enlaceTexto: "Ver «Paraíso» de Dvicio en YouTube",
+        enlaceUrl: "http://www.youtube.com/watch?v=RDmhoVa_ZGw"
+      },
+      3: {
+        pista: "Un nudo en la garganta, un paso firme y alguien que nos acompaña desde arriba.",
+        texto: "📸 Día 3: Un recuerdo nuestro que siempre es especial volver a recordar hoy mientras no podemos vernos, mi vida:\n\nHola mi amor, este día fue súper especial para mí ya que era un plan que tenía pensado hacer contigo —igualmente ya sabes que lo haremos sí o sí—, pero bueno, decirte que ese día me encantó ya que me llevaste a ver a tu yaya para que me dé el visto bueno tambiénnn. Allí en donde esté seguro que se alegró de vernos juntos, aunque tú tenías más lágrimas que palabras, pero para algo estaba yo para consolarte y que te sientas segura.\n\nIgualmente me encanta saber que te doy esa seguridad y muchísimas gracias por confiar en mí, mi amor, y por dejarme ser el primero que te acompañó para verla. Te amo mucho; igualmente nos quedan visitas por delante, no te olvidessss, y si Dios quiere —que seguro que sí— con cochecito, papitaaaaa ❤️",
+        imagen: "IMG20261101164309.jpg"
+      },
+      4: {
+        pista: "La chispa previa antes de que el reloj marque mañana.",
+        texto: "🎤 Día 4: Mañana llega el gran día, peque. Reto de hoy: mándame por WhatsApp la canción de Jay Wheeler que no puede faltar mañana en Maspalomas y así vamos calentando motores 🔥"
+      },
+      5: {
+        pista: "Noche grande con eco en los oídos y ganas de no despegarse.",
+        texto: "🎤 Día 5 — ¡SORPRESA EXTRA! ¡HOY ES EL DÍA! Nos vamos juntos al concierto de Jay Wheeler en Maspalomas para disfrutarlo a tope, cantar cada canción y guardarnos un recuerdo de los buenos; ponte ese outfit tan guapo que tienes guardado mi amorrr ❤️"
+      },
+      6: {
+        pista: "Un susurro suave cuando baja el ruido.",
+        texto: "🌟 Día 6: Después de empezar el finde por todo lo alto, hoy solo quiero recordarte lo importante que eres para mí, mi niña loca, y lo feliz que me hace tenerte en mi vida cada día."
+      },
+      7: {
+        pista: "Tiempo detenido alrededor de algo caliente.",
+        texto: "☕ Día 7: ¡Hoy toca plan tranquilo juntos, peque! Vale por una merienda o café especial en una cafetería bonita, de esos ratos sin prisas donde solo importamos nosotros."
+      },
+      8: {
+        pista: "Hoy el rumbo lo decide tu gusto.",
+        texto: "🍽️ Día 8 — ¡SORPRESA EXTRA! Hoy toca darnos un buen homenaje: vale por una comida o cena donde tú elijas el sitio, yo me encargo del resto."
+      },
+      9: {
+        pista: "Mirar de frente lo que a veces callamos.",
+        texto: "💫 Día 9: Ya pasamos del tercio del camino, mi amor. Hoy quiero darte las gracias por cómo me cuidas, por sacarme siempre una sonrisa y por hacer que cada rato contigo valga oro."
+      },
+      10: {
+        pista: "Dos espejos para mirar lo vivido y lo que asoma.",
+        texto: "💭 Día 10: Hoy te toca elegir a ti, mi vida: ¿cuál ha sido hasta ahora tu momento favorito de este tiempo juntos y qué es lo que más ilusión te hace de estas fiestas? ❤️"
+      },
+      11: {
+        pista: "Brillos encendidos cuando cae la noche.",
+        texto: "🌃 Día 11: ¡Llega el finde y volvemos a vernos, papita! Vale por una ruta nocturna juntos para ver las luces de Navidad, pasear sin prisas y disfrutar del ambiente."
+      },
+      12: {
+        pista: "Una llave abierta para lo que te pida el cuerpo.",
+        texto: "🎟️ Día 12: Comodín total del calendario (canjeable hoy o cuando quieras), mi niña loca: tú eliges el plan completo —lo que te apetezca hacer o adónde quieras ir— y yo me encargo de organizarlo todo."
+      },
+      13: {
+        pista: "La mañana empezando despacio y con buen sabor.",
+        texto: "🥐 Día 13: Vale por un desayuno o almuerzo especial fuera en un sitio con encanto para aprovechar el finde juntos, peque."
+      },
+      14: {
+        pista: "Un guiño azul con orejas largas y carácter.",
+        texto: "💙 Día 14 — ¡SORPRESA EXTRA! Hoy tienes un pequeño detalle de Stitch esperándote cuando nos veamos, mi amor, para que te acompañe siempre y te acuerdes de mí cada vez que lo mires 🐾"
+      },
+      15: {
+        pista: "Huellas de antes o un mapa por estrenar.",
+        texto: "📍 Día 15: Vale para volver juntos cuando podamos a un sitio con historia para nosotros —o descubrir un rincón nuevo donde crear otro recuerdo—, mi vida."
+      },
+      16: {
+        pista: "Un número que pesa y abraza a la vez.",
+        texto: "💌 Día 16 — ¡PUERTA TOP! Un año y 5 meses juntos:\n\nMi niña loca,\n\nJusto el día de hoy es nuestro día, papita: cumplimos el año y los 5 meses de relación y sin duda han sido los mejores días de mi vida. Quería pararme un momento en medio de este diciembre para decirte lo importante que eres para mí y lo feliz que me hace poder celebrarlo contigo.\n\nMe encanta cómo me haces reír y lo bien que me siento cuando compartimos planes, ratos tranquilos o simplemente el día a día; aunque tengamos días malos o así, siempre le buscamos una solución para seguir adelante y ojalá eso siga siempre así.\n\nA veces me pongo pesado o con mis cosas, y por eso te doy mil gracias por tu cariño, por cómo eres conmigo, por aguantarme y por hacer que cada rato juntos tenga algo especial. Me gusta esa conexión que tenemos y cómo hasta los momentos más simples se vuelven mejores cuando estás tú.\n\nMirar atrás y ver todo lo que hemos construido en este tiempo me llena de alegría y me da muchísimas ganas de seguir sumando momentos a tu lado. Quiero que sepas que aquí me tienes para lo que haga falta, en las buenas y en las no tan buenas, y que me hace ilusión cada plan que nos queda por vivir, tanto en estas fiestas como en todo lo que viene por delante.\n\nte amo un montón peque 🤍🤍"
+      },
+      17: {
+        pista: "Refugio bajo tela, oscuridad amable y algo que acompaña.",
+        texto: "🍿 Día 17: Vale por una tarde o noche de sofá, manta, algo rico de picar y maratón de peli contigo, mi niña loca — tú eliges qué vemos y yo llevo lo que nos apetezca para picar 🤍"
+      },
+      18: {
+        pista: "Aire fresco y luces entre puestos.",
+        texto: "🎄 Día 18: Vale para ir juntos a ver un mercadillo navideño o dar una vuelta con ambiente de Navidad, mi niña loca, charlando y disfrutando del momento."
+      },
+      19: {
+        pista: "Congelar un segundo antes de que se escape.",
+        texto: "📷 Día 19: Vale por una sesión de fotos espontánea juntos para guardar un recuerdo nuevo de este diciembre, peque, de esas fotos naturales que luego nos encanta mirar."
+      },
+      20: {
+        pista: "Cuando el día se rinde y tiñe el horizonte.",
+        texto: "🌅 Día 20: Vale por una escapada de tarde para ver el atardecer juntos y desconectar de todo, mi amor, solo tú y yo tranquilos."
+      },
+      21: {
+        pista: "Caminar sin prisa con un final que endulza.",
+        texto: "🍦 Día 21: Vale por un paseo por nuestra zona favorita con parada obligatoria para un dulce o un helado cuando nos veamos, mi vida."
+      },
+      22: {
+        pista: "Un día que lleva tu nombre en mayúsculas.",
+        texto: "🎂 Día 22 — ¡FELIZ CUMPLEAÑOS, MI AMOR! Hoy es tu día grande: celebramos tu vida, todo lo que eres y hoy tienes un detalle especial esperándote, además de una carta escrita a mano y algún regalo más que prepararé o compraré para ti ❤️"
+      },
+      23: {
+        pista: "La víspera respirando cerca.",
+        texto: "❤️ Día 23: A un paso de Nochebuena, papita. Gracias por cada momento compartido, por tu forma de ser y por hacerme tan feliz este tiempo."
+      },
+      24: {
+        pista: "El último nudo antes de abrir el festejo.",
+        texto: "🎅 Día 24 — ¡FELIZ NAVIDAD, MI AMOR! Cerramos el adviento con otro regalo esperándote para celebrar juntos y seguir sumando momentos bonitos ❤️"
+      }
+    };
+
+    const diasEspeciales = new Set([5, 8, 14, 16, 22, 24]);
+    const STORAGE_KEY = "adviento_stitch_abiertas_v1";
+
+    let abiertas = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    const calendarioEl = document.getElementById("calendario");
+    const modalEl = document.getElementById("modal");
+    const modalImagenEl = document.getElementById("modal-imagen");
+    const modalDiaEl = document.getElementById("modal-dia");
+    const modalTituloEl = document.getElementById("modal-titulo");
+    const modalBtnPistaEl = document.getElementById("btn-pista-modal");
+    const modalPistaReveladaEl = document.getElementById("modal-pista-revelada");
+    const modalTextoEl = document.getElementById("modal-texto");
+    const modalEnlaceEl = document.getElementById("modal-enlace");
+    const btnCerrarEl = document.getElementById("btn-cerrar");
+    const btnReiniciarEl = document.getElementById("btn-reiniciar");
+    const toastEl = document.getElementById("toast");
+    const toastMensajeEl = document.getElementById("toast-mensaje");
+    const toastAccionesEl = document.getElementById("toast-acciones");
+
+    let diaModalActual = null;
+
+    function mostrarToast(mensaje, pistaTexto = null, duracion = 3400) {
+      toastMensajeEl.textContent = mensaje;
+      toastAccionesEl.innerHTML = "";
+
+      if (pistaTexto) {
+        const btnPista = document.createElement("button");
+        btnPista.type = "button";
+        btnPista.className = "btn-toast-pista";
+        btnPista.textContent = "💡 Ver pista";
+        btnPista.addEventListener("click", () => {
+          toastAccionesEl.innerHTML = `<span class="toast-pista-texto">«${pistaTexto}»</span>`;
+          clearTimeout(mostrarToast._timer);
+          mostrarToast._timer = setTimeout(() => {
+            toastEl.classList.remove("visible");
+          }, 5200);
+        });
+        toastAccionesEl.appendChild(btnPista);
+      }
+
+      toastEl.classList.add("visible");
+      clearTimeout(mostrarToast._timer);
+      mostrarToast._timer = setTimeout(() => {
+        toastEl.classList.remove("visible");
+      }, duracion);
+    }
+
+    function obtenerDiaMaximoPermitido() {
+      const hoy = new Date();
+      const mes = hoy.getMonth(); // 11 = diciembre
+      const dia = hoy.getDate();
+
+      if (mes < 11) return 0;
+      if (mes > 11) return 24;
+      return Math.min(dia, 24);
+    }
+
+    function guardarProgreso() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...abiertas]));
+      actualizarBarraProgreso();
+    }
+
+    function actualizarBarraProgreso() {
+      const totalAbiertas = abiertas.size;
+      const porcentaje = Math.round((totalAbiertas / 24) * 100);
+      document.getElementById("texto-progreso").textContent = `${totalAbiertas} de 24 puertas abiertas`;
+      document.getElementById("porcentaje-progreso").textContent = `${porcentaje}%`;
+      document.getElementById("barra-relleno").style.width = `${porcentaje}%`;
+    }
+
+    function iconoParaDia(dia, estaAbierta, desbloqueadaPorFecha) {
+      if (estaAbierta) return "🎁";
+      if (!desbloqueadaPorFecha) return "🔒";
+      if (dia === 22) return "🎂";
+      if (dia === 24) return "🎅";
+      if (dia === 16) return "💌";
+      if (diasEspeciales.has(dia)) return "⭐";
+      return "✨";
+    }
+
+    function obtenerPista(dia) {
+      const entrada = regalos[dia];
+      if (typeof entrada === "object" && entrada !== null && entrada.pista) {
+        return entrada.pista;
+      }
+      return "Un pequeño misterio guardado bajo llave.";
+    }
+
+    function renderizarCalendario() {
+      calendarioEl.innerHTML = "";
+      const maxDia = obtenerDiaMaximoPermitido();
+
+      for (let dia = 1; dia <= 24; dia++) {
+        const estaAbierta = abiertas.has(dia);
+        const desbloqueadaPorFecha = dia <= maxDia;
+
+        const boton = document.createElement("button");
+        boton.type = "button";
+        boton.className = "puerta";
+        if (diasEspeciales.has(dia)) boton.classList.add("especial");
+        if (desbloqueadaPorFecha) boton.classList.add("disponible");
+        if (estaAbierta) boton.classList.add("abierta");
+        if (!desbloqueadaPorFecha) boton.classList.add("bloqueada-fecha");
+
+        let estadoTexto = `${dia} Dic`;
+        if (estaAbierta) {
+          estadoTexto = "Abierta ✓";
+        } else if (desbloqueadaPorFecha) {
+          estadoTexto = "¡Ábreme! ✨";
+        }
+
+        boton.innerHTML = `
+          ${diasEspeciales.has(dia) ? '<span class="pomo-adorno" title="Día especial"></span>' : ""}
+          <span class="numero-dia">${dia}</span>
+          <span class="icono-puerta">${iconoParaDia(dia, estaAbierta, desbloqueadaPorFecha)}</span>
+          <span class="etiqueta-estado">${estadoTexto}</span>
+        `;
+
+        boton.addEventListener("click", () => manejarClickPuerta(dia, desbloqueadaPorFecha, boton));
+        calendarioEl.appendChild(boton);
+      }
+
+      actualizarBarraProgreso();
+    }
+
+    function manejarClickPuerta(dia, desbloqueadaPorFecha, botonEl) {
+      if (!desbloqueadaPorFecha) {
+        botonEl.classList.remove("temblando-bloqueada");
+        void botonEl.offsetWidth;
+        botonEl.classList.add("temblando-bloqueada");
+        mostrarToast(
+          `⏳ Aún no, peque. La puerta ${dia} se abre el ${dia} de diciembre.`,
+          obtenerPista(dia),
+          4200
+        );
+        return;
+      }
+
+      abiertas.add(dia);
+      guardarProgreso();
+      abrirModal(dia);
+      renderizarCalendario();
+    }
+
+    function abrirModal(dia) {
+      diaModalActual = dia;
+      const entrada = regalos[dia];
+      const esObjeto = typeof entrada === "object" && entrada !== null;
+      const texto = esObjeto ? entrada.texto : (entrada || `✨ Sorpresa del día ${dia}.`);
+      const tieneImagenPropia = esObjeto && Boolean(entrada.imagen);
+      const imagen = tieneImagenPropia ? entrada.imagen : IMAGEN_POR_DEFECTO;
+      const enlaceUrl = (esObjeto && entrada.enlaceUrl) ? entrada.enlaceUrl.trim() : "";
+      const enlaceTexto = (esObjeto && entrada.enlaceTexto) ? entrada.enlaceTexto : "Abrir enlace";
+
+      modalDiaEl.textContent = `DÍA ${dia} DE DICIEMBRE`;
+      modalTituloEl.textContent = diasEspeciales.has(dia)
+        ? `¡Sorpresa especial del día ${dia}!`
+        : `¡Tu sorpresa del día ${dia}!`;
+
+      modalPistaReveladaEl.textContent = "";
+      modalPistaReveladaEl.classList.remove("visible");
+      modalBtnPistaEl.style.display = "inline-block";
+
+      modalTextoEl.textContent = texto;
+
+      modalImagenEl.src = imagen;
+      modalImagenEl.classList.toggle("foto-recuerdo", tieneImagenPropia);
+      modalImagenEl.alt = dia === 3
+        ? "Recuerdo especial del día 3"
+        : `Sorpresa navideña de Stitch para el día ${dia}`;
+
+      if (enlaceUrl) {
+        modalEnlaceEl.href = enlaceUrl;
+        modalEnlaceEl.textContent = `🔗 ${enlaceTexto}`;
+        modalEnlaceEl.style.display = "inline-block";
+      } else {
+        modalEnlaceEl.removeAttribute("href");
+        modalEnlaceEl.textContent = "";
+        modalEnlaceEl.style.display = "none";
+      }
+
+      modalEl.classList.add("activo");
+    }
+
+    modalBtnPistaEl.addEventListener("click", () => {
+      if (diaModalActual === null) return;
+      modalPistaReveladaEl.textContent = `«${obtenerPista(diaModalActual)}»`;
+      modalPistaReveladaEl.classList.add("visible");
+      modalBtnPistaEl.style.display = "none";
+    });
+
+    function cerrarModal() {
+      modalEl.classList.remove("activo");
+      diaModalActual = null;
+    }
+
+    btnCerrarEl.addEventListener("click", cerrarModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) cerrarModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") cerrarModal();
+    });
+
+    btnReiniciarEl.addEventListener("click", () => {
+      abiertas.clear();
+      guardarProgreso();
+      renderizarCalendario();
+      mostrarToast("Se han reiniciado las puertas abiertas.");
+    });
+
+    function crearNieve() {
+      const contenedor = document.getElementById("nieve");
+      const cantidad = 28;
+      for (let i = 0; i < cantidad; i++) {
+        const copo = document.createElement("div");
+        copo.className = "copo";
+        copo.textContent = i % 5 === 0 ? "✦" : "❄";
+        copo.style.left = `${Math.random() * 100}vw`;
+        copo.style.fontSize = `${10 + Math.random() * 12}px`;
+        copo.style.animationDuration = `${7 + Math.random() * 9}s`;
+        copo.style.animationDelay = `${Math.random() * 8}s`;
+        contenedor.appendChild(copo);
+      }
+    }
+
+    crearNieve();
+    renderizarCalendario();
+  </script>
+</body>
+</html>
